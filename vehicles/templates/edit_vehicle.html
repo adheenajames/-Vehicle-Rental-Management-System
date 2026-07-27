@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Vehicle</title>
+</head>
+<body>
+
+<h2>Edit Vehicle</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Model Name</label><br>
+    <input type="text" name="model_name" value="{{ vehicle.model_name }}"><br><br>
+
+    <label>Registration Number</label><br>
+    <input type="text" name="registration_number" value="{{ vehicle.registration_number }}"><br><br>
+
+    <label>Vehicle Type</label><br>
+    <input type="text" name="vehicle_type" value="{{ vehicle.vehicle_type }}"><br><br>
+
+    <label>Rent Per Day</label><br>
+    <input type="text" name="rent_per_day" value="{{ vehicle.rent_per_day }}"><br><br>
+
+    <input type="submit" value="Update Vehicle">
+</form>
+
+</body>
+</html>

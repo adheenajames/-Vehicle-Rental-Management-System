@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Vehicles</title>
+</head>
+
+<body>
+
+<h2 align="center">Vehicle List</h2>
+
+<table border="1" align="center" cellpadding="10">
+
+<tr>
+    <th>Sl. No.</th>
+    <th>Model Name</th>
+    <th>Registration Number</th>
+    <th>Vehicle Type</th>
+    <th>Rent Per Day</th>
+    <th>Edit</th>
+    <th>Delete</th>
+</tr>
+
+{% for vehicle in vehicles %}
+
+<tr>
+
+    <td>{{ forloop.counter }}</td>
+    <td>{{ vehicle.model_name }}</td>
+    <td>{{ vehicle.registration_number }}</td>
+    <td>{{ vehicle.vehicle_type }}</td>
+    <td>{{ vehicle.rent_per_day }}</td>
+
+    <td>
+        <a href="{% url 'edit_vehicle' vehicle.id %}">Edit</a>
+    </td>
+
+    <td>
+        <a href="{% url 'delete_vehicle' vehicle.id %}">Delete</a>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<div align="center">
+
+<a href="{% url 'add_vehicle' %}">Add New Vehicle</a>
+
+</div>
+
+</body>
+</html>

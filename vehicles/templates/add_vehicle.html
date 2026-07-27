@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Vehicle</title>
+
+    <script>
+        function validateForm() {
+
+            let model = document.forms["vehicleForm"]["model_name"].value;
+            let reg = document.forms["vehicleForm"]["registration_number"].value;
+            let type = document.forms["vehicleForm"]["vehicle_type"].value;
+            let rent = document.forms["vehicleForm"]["rent_per_day"].value;
+
+            if (model == "" || reg == "" || type == "" || rent == "") {
+                alert("All fields are required!");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+
+</head>
+
+<body>
+
+<h2>Add Vehicle</h2>
+
+<form name="vehicleForm" method="POST" onsubmit="return validateForm()">
+
+    {% csrf_token %}
+
+    <label>Model Name</label><br>
+    <input type="text" name="model_name"><br><br>
+
+    <label>Registration Number</label><br>
+    <input type="text" name="registration_number"><br><br>
+
+    <label>Vehicle Type</label><br>
+    <input type="text" name="vehicle_type"><br><br>
+
+    <label>Rent Per Day</label><br>
+    <input type="text" name="rent_per_day"><br><br>
+
+    <input type="submit" value="Add Vehicle">
+
+</form>
+
+</body>
+</html>
